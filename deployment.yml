@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: leave-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: leave-app
+  template:
+    metadata:
+      labels:
+        app: leave-app
+    spec:
+      containers:
+      - name: leave-app-container
+        image: thushal9909/leave-app:latest
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: leave-service
+spec:
+  type: NodePort
+  selector:
+    app: leave-app
+  ports:
+    - port: 80
+      targetPort: 8080
+      nodePort: 30001
